@@ -1,20 +1,14 @@
 """Main entry point: run the complete four-member project."""
 
-from data_processing import (
-    load_data, clean_data, get_batting_stats,
-    get_bowling_stats, get_team_stats, get_innings_summary
-)
-from analytics import (
-    add_numpy_batting_metrics, get_player_match_runs,
-    calculate_nrr, build_player_objects
-)
+from data_processing import ( load_data, clean_data, get_batting_stats, get_bowling_stats, get_team_stats, get_innings_summary )
+from analytics import ( add_numpy_batting_metrics, get_player_match_runs, calculate_nrr, build_player_objects )
 from reports import export_table, export_text_report
 
 
 def main():
     try:
         # Member 2: read and clean data
-        raw_data = load_data("NPL_final.csv")
+        raw_data = load_data("NPL_final.csv")   
         df = clean_data(raw_data)
 
         print("\nDataset rows after cleaning:", len(df))
@@ -38,10 +32,7 @@ def main():
         players = build_player_objects(batting, bowling)
         print("\n--- OOP POLYMORPHISM DEMO ---")
         for player in players[:5]:
-            print(
-                f"{player} | performance metric = "
-                f"{player.calculate_performance()}"
-            )
+            print( f"{player} | performance metric = " f"{player.calculate_performance()}" )
 
         # Show main tables
         print("\n--- TOP 10 BATTERS ---")
@@ -69,8 +60,7 @@ def main():
             ("Top Batters", batting.head(10)),
             ("Top Bowlers", bowling.head(10)),
             ("Team Statistics", teams),
-            ("Team NRR", nrr.set_index("team"))
-        ])
+            ("Team NRR", nrr.set_index("team")) ])
 
         print("\nProject completed successfully. Check the 'output' folder.")
 

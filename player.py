@@ -1,7 +1,5 @@
 """Member 1: OOP classes for the Cricket Sports Analytics project."""
 
-
-
 class Player:
     def __init__(self, name, team="Unknown", role="Player"):
         self.__name = str(name)

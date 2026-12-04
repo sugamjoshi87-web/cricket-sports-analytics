@@ -13,13 +13,12 @@ def export_table(dataframe, filename, output_dir="output"):
     return destination
 
 
-def export_text_report(sections, filename="cricket_report.txt",
-                       output_dir="output"):
+def export_text_report(sections, filename="cricket_report.txt", output_dir="output"):
     output_path = Path(output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
     destination = output_path / filename
 
-    with destination.open("w", encoding="utf-8") as file:  # Use UTF-8 for cross-platform compatibility.
+    with destination.open("w", encoding="utf-8") as file:  # Use UTF-8 for cross-platform compatibility. 
         file.write("CRICKET SPORTS ANALYTICS REPORT\n")
         file.write("=" * 38 + "\n\n")
 

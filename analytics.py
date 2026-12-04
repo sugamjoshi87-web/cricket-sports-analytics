@@ -26,26 +26,15 @@ def get_player_match_runs(df, window=3):
 
     # Total runs scored by each batter in each match.
     match_runs = (
-        df.groupby(
-            ["batsman", "match_id"],
-            as_index=False
-        )
+        df.groupby(["batsman", "match_id"], as_index=False)
         .agg(runs=("batsman_runs", "sum"))
-        .sort_values(["batsman", "match_id"])
-    )
+        .sort_values(["batsman", "match_id"]))
 
     # Average runs over the most recent matches.
-    match_runs["runs_moving_average"] = (
-        match_runs.groupby("batsman")["runs"]
-        .transform(
+    match_runs["runs_moving_average"] = ( match_runs.groupby("batsman")["runs"] .transform(
             lambda scores: scores.rolling(
                 window=window,
-                min_periods=1
-            ).mean()
-        )
-        .round(2)
-    )
-
+                min_periods=1 ).mean()).round(2) )
     return match_runs
 
 
@@ -61,14 +50,7 @@ def calculate_nrr(innings_summary, max_overs=20):
     Assumes matches are not affected by revised-over rules.
     """
 
-    columns = [
-        "team",
-        "runs_for",
-        "overs_faced",
-        "runs_against",
-        "overs_bowled",
-        "NRR"
-    ]
+    columns = ["team", "runs_for","overs_faced", "runs_against", "overs_bowled", "NRR" ]
 
     if innings_summary.empty:
         return pd.DataFrame(columns=columns)
@@ -82,10 +64,7 @@ def calculate_nrr(innings_summary, max_overs=20):
     all_out = data["wickets"] >= 10
     data.loc[all_out, "nrr_balls"] = max_overs * 6
 
-    teams = sorted(
-        set(data["batting_team"]) |
-        set(data["bowling_team"])
-    )
+    teams = sorted(set(data["batting_team"]) | set(data["bowling_team"]) )
 
     rows = []
 
@@ -102,14 +81,9 @@ def calculate_nrr(innings_summary, max_overs=20):
         overs_faced = balls_faced / 6
         overs_bowled = balls_bowled / 6
 
-        run_rate_for = (
-            runs_for / overs_faced if overs_faced > 0 else np.nan
-        )
+        run_rate_for = ( runs_for / overs_faced if overs_faced > 0 else np.nan )
 
-        run_rate_against = (
-            runs_against / overs_bowled
-            if overs_bowled > 0 else np.nan
-        )
+        run_rate_against = ( runs_against / overs_bowled if overs_bowled > 0 else np.nan )
 
         nrr = run_rate_for - run_rate_against
 
@@ -119,14 +93,9 @@ def calculate_nrr(innings_summary, max_overs=20):
             "overs_faced": round(overs_faced, 2),
             "runs_against": int(runs_against),
             "overs_bowled": round(overs_bowled, 2),
-            "NRR": round(nrr, 3) if pd.notna(nrr) else np.nan
-        })
+            "NRR": round(nrr, 3) if pd.notna(nrr) else np.nan })
 
-    return (
-        pd.DataFrame(rows, columns=columns)
-        .sort_values("NRR", ascending=False)
-        .reset_index(drop=True)
-    )
+    return ( pd.DataFrame(rows, columns=columns).sort_values("NRR", ascending=False).reset_index(drop=True) )
 
 
 def build_player_objects(batting_stats, bowling_stats):
@@ -139,18 +108,9 @@ def build_player_objects(batting_stats, bowling_stats):
     objects = []
 
     for name, row in batting_stats.iterrows():
-        objects.append(Batter(
-            name=name,
-            runs=row["runs"],
-            balls_faced=row["balls_faced"]
-        ))
+        objects.append(Batter(name=name, runs=row["runs"], balls_faced=row["balls_faced"] ))
 
     for name, row in bowling_stats.iterrows():
-        objects.append(Bowler(
-            name=name,
-            runs_conceded=row["runs_conceded"],
-            wickets=row["wickets"],
-            legal_balls=row["legal_balls"]
-        ))
+        objects.append(Bowler(name=name, runs_conceded=row["runs_conceded"],wickets=row["wickets"], legal_balls=row["legal_balls"] ))
 
     return objects
