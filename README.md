@@ -1,72 +1,79 @@
-# Cricket Sports Analytics
+#  Cricket Sports Analytics
 
-A Python-based Cricket Sports Analytics project developed by a team of four students. The project analyzes ball-by-ball cricket data to generate batting and bowling statistics, team summaries, recent batting form, and net run rate (NRR).
+A Python-based cricket data analytics project that explores Nepal Premier League (NPL) ball-by-ball data to generate meaningful insights into player and team performance.
 
-## Project Overview
+The project uses Python, Pandas, NumPy, Object-Oriented Programming (OOP), and data analysis techniques to process cricket data and generate statistical reports.
 
-This project combines Object-Oriented Programming (OOP), Pandas, NumPy, data analysis, and file handling to explore cricket performance through data.
+##  Project Overview
 
-The program reads a cricket dataset, cleans the data, calculates performance statistics, and exports the results into CSV and TXT reports.
+Cricket Sports Analytics focuses on transforming raw ball-by-ball cricket data into useful performance statistics.
 
-## Features
+The program loads the dataset, cleans and processes the records, performs batting and bowling analysis, calculates team statistics, and generates reports in CSV and TXT formats.
 
-- **Data cleaning:** Handles missing values, numeric data, and duplicate records.
-- **Batting analysis:** Calculates runs, balls faced, fours, sixes, strike rate, and boundary percentage.
-- **Bowling analysis:** Calculates runs conceded, legal balls, wickets, economy rate, and bowling average.
-- **Recent batting form:** Calculates a moving average of a batter's runs across their recorded batting appearances.
-- **NumPy analytics:** Calculates z-scores to compare players' aggregate runs with the overall distribution.
-- **Team statistics:** Summarizes team runs, extras, and the number of matches represented in the dataset.
-- **Net run rate:** Estimates team NRR from innings-level runs and overs.
-- **OOP and polymorphism:** Uses player classes to demonstrate different performance calculations.
-- **Report generation:** Exports analysis results to CSV files and a text report.
+##  Key Features
 
-## Technologies Used
+- **Data Cleaning:** Handles missing values, numeric data, and duplicate records.
+- **Batting Analysis:** Calculates runs, balls faced, fours, sixes, strike rate, and boundary percentage.
+- **Bowling Analysis:** Calculates runs conceded, legal deliveries, wickets, economy rate, and bowling average.
+- **Recent Batting Form:** Uses moving averages to analyze a batter's recent recorded performances.
+- **Statistical Analysis:** Uses NumPy to calculate Z-scores and compare player performance.
+- **Team Statistics:** Summarizes team runs, extras, and the number of matches represented in the dataset.
+- **Net Run Rate (NRR):** Estimates team NRR using innings-level runs and overs.
+- **Object-Oriented Programming:** Uses classes, inheritance, and polymorphism to organize player-related calculations.
+- **Report Generation:** Exports analytical results into CSV files and a text report.
+
+##  Technologies Used
 
 - Python
 - Pandas
 - NumPy
-- Object-Oriented Programming
-- CSV and text file handling
+- Object-Oriented Programming (OOP)
+- CSV and TXT File Handling
 
-## Project Structure
+##  Project Structure
 
 ```text
 cricket-sports-analytics/
+│
 ├── main.py
 ├── player.py
 ├── data_processing.py
 ├── analytics.py
 ├── reports.py
+├── check_nrr.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
 ├── NPL_final.csv
+│
 └── output/
+    ├── batting_leaderboard.csv
+    ├── bowling_leaderboard.csv
+    ├── team_statistics.csv
+    ├── player_match_form.csv
+    ├── team_nrr.csv
+    └── cricket_report.txt
 ```
 
-The `output/` folder is generated when the program runs. It may be empty before the first run.
+*Note: The output files are generated when the program runs.*
 
-## Requirements
+##  Getting Started
 
-- Python 3.10 or a compatible version
-- Pandas
-- NumPy
+Follow these steps to run the project on your computer.
 
-## How to Run
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/sugamjoshi87-web/cricket-sports-analytics.git
 ```
 
-### 2. Open the project folder
+### 2. Navigate to the Project Folder
 
 ```bash
 cd cricket-sports-analytics
 ```
 
-### 3. Install the dependencies
+### 3. Install Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
@@ -74,53 +81,75 @@ python -m pip install -r requirements.txt
 
 On Windows, you can use `py` instead of `python` if needed.
 
-### 4. Add the dataset
+### 4. Prepare the Dataset
 
-Place `NPL_final.csv` in the same folder as `main.py`, provided you have permission to redistribute the dataset.
+Place the `NPL_final.csv` dataset in the same directory as `main.py`.
 
-### 5. Run the program
+Make sure you have permission to use and redistribute the dataset.
+
+### 5. Run the Project
 
 ```bash
 python main.py
 ```
 
-The program displays the main statistics in the terminal and generates reports in the `output/` folder.
+The program displays analytical results in the terminal and generates reports inside the `output/` directory.
 
-## Generated Reports
+## 📊 Generated Reports
 
-The current version of the project generates the following files:
+The project generates the following reports:
 
-- `batting_leaderboard.csv`
-- `bowling_leaderboard.csv`
-- `team_statistics.csv`
-- `player_match_form.csv`
-- `team_nrr.csv`
-- `cricket_report.txt`
+| Report | Description |
+|---|---|
+| `batting_leaderboard.csv` | Batting performance statistics |
+| `bowling_leaderboard.csv` | Bowling performance statistics |
+| `team_statistics.csv` | Team performance summaries |
+| `player_match_form.csv` | Recent batting form |
+| `team_nrr.csv` | Estimated team Net Run Rate |
+| `cricket_report.txt` | Overall project report |
 
-## Team Contributions
+##  My Contribution
 
-**Member 1 — Object-Oriented Programming**
-- Developed the `Player`, `Batter`, `Bowler`, and `Team` classes.
-- Demonstrated inheritance and polymorphism.
+I independently developed this Cricket Sports Analytics project, working across all major components:
 
-**Member 2 — Data Processing**
-- Loaded and cleaned the cricket dataset using Pandas.
-- Calculated batting, bowling, and team summaries.
+- **Object-Oriented Programming:** Designed and implemented classes using inheritance and polymorphism.
+- **Data Processing:** Loaded, cleaned, and prepared ball-by-ball cricket data using Pandas.
+- **Batting Analytics:** Calculated player batting statistics, including runs, strike rate, boundaries, and other performance metrics.
+- **Bowling Analytics:** Analyzed wickets, economy rate, bowling average, and legal deliveries.
+- **Advanced Analytics:** Used NumPy for statistical calculations, moving averages, and z-scores.
+- **Team Analytics:** Analyzed team performance and calculated Net Run Rate (NRR).
+- **Report Generation:** Generated CSV and text-based analytical reports.
 
-**Member 3 — Analytics**
-- Implemented NumPy-based statistics, recent batting form, and team NRR calculations.
+This project helped me strengthen my Python programming, data analysis, object-oriented programming, and problem-solving skills.
 
-**Member 4 — Report Generation**
-- Exported analysis tables to CSV files and generated a text report.
+##  Learning Outcomes
 
-## Notes and Limitations
+Through this project, I gained practical experience in:
+
+- Working with real-world datasets.
+- Data cleaning and preprocessing using Pandas.
+- Applying NumPy for statistical calculations.
+- Using Object-Oriented Programming in Python.
+- Analyzing sports performance through data.
+- Generating automated reports using Python.
+
+##  Notes and Limitations
 
 - Results depend on the accuracy and completeness of the input dataset.
 - Bowling statistics depend on correctly identifying legal deliveries and dismissals credited to bowlers.
-- Recent batting form is based on recorded batting appearances, not every match in the tournament.
-- NRR should be checked against the tournament's rules, especially for all-out innings and shortened matches, before being presented as an official ranking.
-- The dataset and generated reports should only be shared when permitted by their source or applicable licensing terms.
+- Recent batting form is based on recorded batting appearances, not necessarily every match.
+- NRR calculations are estimates and should be checked against official tournament rules, especially for all-out innings and shortened matches.
+- Dataset and generated reports should only be shared when permitted by their source or applicable licensing terms.
 
-## Learning Outcomes
+##  Author
 
-This project provided practical experience with Python programming, OOP, data cleaning, statistical calculations, Pandas, NumPy, and report generation through a collaborative team project.
+**Sugam Joshi**
+
+Computer Engineering Student | Interested in Python, Data Analytics, and AI.
+
+- GitHub: https://github.com/sugamjoshi87-web
+- LinkedIn: https://linkedin.com/in/sugam-joshi
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
